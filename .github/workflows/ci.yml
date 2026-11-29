@@ -38,7 +38,7 @@ jobs:
       - run: go test ./internal/proxy -run=^$ -fuzz=FuzzValidateTarget -fuzztime=15s
       - run: docker build -t anonymity-proxy:ci .
       - run: mkdir -p reports
-      - uses: anchore/sbom-action@v0.24.3
+      - uses: anchore/sbom-action@v0.24.4
         with:
           image: anonymity-proxy:ci
           output-file: reports/sbom.spdx.json
